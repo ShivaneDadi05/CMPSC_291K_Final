@@ -12,8 +12,8 @@ Main reference for the dag: https://arxiv.org/html/2204.09033v2#S2
 """
 from __future__ import annotations
 
-import copy as _copy
 from collections import deque
+from dataclasses import dataclass, field, replace as _replace
 from dataclasses import dataclass, field
 
 """
@@ -155,7 +155,18 @@ class CircuitDAG:
         return self.insert(new, after={w: anchor[w] for w in new.wires})
 
     def copy(self) -> "CircuitDAG":
-        return _copy.deepcopy(self)
+        """Independent copy that keeps every node id. Node fields are immutable
+        (ints, strings, tuples), so only the link dicts need fresh copies;
+        faster than doing a deepcopy because this operation gets used a lot"""
+        new = CircuitDAG.__new__(CircuitDAG)
+        new.nodes = {nid: _replace(n, prev=dict(n.prev), next=dict(n.next))
+                     for nid, n in self.nodes.items()}
+        new.head = dict(self.head)
+        new.tail = dict(self.tail)
+        new.inputs = list(self.inputs)
+        new._next_id = self._next_id
+        new._next_wire = self._next_wire
+        return new
 
     # ---------- walking ----------
 
