@@ -21,7 +21,6 @@ constants are compared across inputs; that comparison is what catches a missing 
 (a sign that differs between inputs).
 """
 
-
 from __future__ import annotations
 
 import itertools
@@ -146,11 +145,22 @@ def run_branch(gates: list[dict], inputs: list[int], psi: np.ndarray,
     return st.vector(survivors), tuple(sorted(outputs)), tuple(survivors)
 
 
-def branches(gates: list[dict], inputs: list[int], psi: np.ndarray, tol: float = 1e-9):
-    """All branches: list of (record, vector, output_record, surviving_wires)."""
-    n_m = sum(1 for g in gates if g["kind"] == "M")
+def n_measurements(gates: list[dict]) -> int:
+    return sum(1 for g in gates if g["kind"] == "M")
+
+
+def all_records(gates: list[dict]):
+    return list(itertools.product((0, 1), repeat=n_measurements(gates)))
+
+
+def branches(gates: list[dict], inputs: list[int], psi: np.ndarray, tol: float = 1e-9,
+             records=None):
+    """Branches for the given records (all of them by default):
+    list of (record, vector, output_record, surviving_wires)."""
+    if records is None:
+        records = all_records(gates)
     out = []
-    for record in itertools.product((0, 1), repeat=n_m):
+    for record in records:
         vec, b, surv = run_branch(gates, inputs, psi, record, tol)
         out.append((record, vec, b, surv))
     return out
@@ -166,17 +176,33 @@ def _gates(c) -> tuple[list[dict], list[int]]:
 
 
 def equivalent(a, b, trials: int = 4, seed: int = 0, tol: float = 1e-8,
-               basis_inputs: bool = False) -> Result:
+               basis_inputs: bool = False, max_records: int = 1024,
+               samples: int = 64) -> Result:
     """Is circuit b equivalent to circuit a? Each is a CircuitDAG or a pair
-    (gate_list, input_wires)
+    (gate_list, input_wires). See the module docstring for the definition.
     basis_inputs=True uses random computational basis states (for testing the
-    checker itself); the default random superpositions are stronger."""
+    checker itself); the default random superpositions are stronger.
+
+    Circuit a is the reference and is always enumerated. If circuit b has more
+    than max_records outcome records, `samples` random records are checked
+    instead (the same ones for every input). Probabilities are then not summed:
+    if every branch is proportional to the reference, completeness
+    (sum_m K_m^dag K_m = I) forces them to be right. A wrong fixup breaks half
+    of all records, so 64 samples miss it with probability 2**-64."""
     ga, ia = _gates(a)
     gb, ib = _gates(b)
     if ia != ib:
         return Result(False, f"different input wires {ia} vs {ib}")
     rng = np.random.default_rng(seed)
     dim = 2 ** len(ia)
+    if 2 ** n_measurements(ga) > max_records:
+        return Result(False, "reference circuit has too many measurements to enumerate")
+    sampled = 2 ** n_measurements(gb) > max_records
+    if sampled:
+        k = n_measurements(gb)
+        recs_b = [tuple(int(v) for v in rng.integers(0, 2, size=k)) for _ in range(samples)]
+    else:
+        recs_b = all_records(gb)
     ref_choice: dict = {}     # output record -> (circuit, record) used as reference
     alpha0: dict = {}         # (circuit, record) -> constant from the first trial
 
@@ -188,7 +214,7 @@ def equivalent(a, b, trials: int = 4, seed: int = 0, tol: float = 1e-8,
             psi = rng.normal(size=dim) + 1j * rng.normal(size=dim)
             psi /= np.linalg.norm(psi)
         try:
-            br = {"a": branches(ga, ia, psi), "b": branches(gb, ib, psi)}
+            br = {"a": branches(ga, ia, psi), "b": branches(gb, ib, psi, records=recs_b)}
         except BranchError as e:
             return Result(False, f"illegal branch: {e}")
 
@@ -203,9 +229,12 @@ def equivalent(a, b, trials: int = 4, seed: int = 0, tol: float = 1e-8,
                 return Result(False, f"outputs {out}: circuits end on different wires {survs}")
             wa = sum(np.linalg.norm(v) ** 2 for n, _, v, _ in members if n == "a")
             wb = sum(np.linalg.norm(v) ** 2 for n, _, v, _ in members if n == "b")
-            if abs(wa - wb) > tol:
+            if not sampled and abs(wa - wb) > tol:
                 return Result(False, f"outputs {out}: probability {wb:.6f}, expected {wa:.6f}")
             if wa <= tol:
+                if any(np.linalg.norm(v) > tol for n, _, v, _ in members if n == "b"):
+                    return Result(False, f"outputs {out}: impossible in the reference "
+                                         f"but reached by the rewrite")
                 continue                     # outcome impossible in both circuits
             if out not in ref_choice:
                 cands = [(np.linalg.norm(v), n, r) for n, r, v, _ in members if n == "a"]

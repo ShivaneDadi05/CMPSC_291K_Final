@@ -101,3 +101,33 @@ def test_accepts_dags():
     a = CircuitDAG.from_gates(REFERENCE, n_inputs=3)
     b = CircuitDAG.from_gates(new, n_inputs=3)
     assert equivalent(a, b)
+
+
+def chain_of_measured_ands(n_ands: int, with_fixups: bool):
+    """n_ands temporary ANDs on fresh ancillas, each copied to s then measured away."""
+    gates, ins = [], [0, 1, 2]
+    for j in range(n_ands):
+        a = 3 + j
+        gates += [INIT(a), X(a, 0, 1, is_and=True), X(2, a)]
+        m = len(gates)
+        gates.append(M(a, "X"))
+        if with_fixups:
+            gates.append(P(1, 1, 0, 0, cond=m))
+    ref = []
+    for j in range(n_ands):
+        a = 3 + j
+        ref += [INIT(a), X(a, 0, 1), X(2, a), X(a, 0, 1), REL(a)]
+    return (ref, ins), (gates, ins)
+
+
+def test_sampled_mode_matches_enumeration():
+    ref, new = chain_of_measured_ands(3, with_fixups=True)
+    assert equivalent(ref, new)                          # 8 records, enumerated
+    assert equivalent(ref, new, max_records=2, samples=16)   # forced sampling
+
+
+def test_sampled_mode_on_many_measurements():
+    ref, good = chain_of_measured_ands(12, with_fixups=True)   # 4096 records
+    assert equivalent(ref, good, trials=2)
+    _, bad = chain_of_measured_ands(12, with_fixups=False)
+    assert not equivalent(ref, bad, trials=2)
