@@ -12,9 +12,10 @@ Two gates commute if on every wire they share they touch it the same way and
 that way is Z or X, and neither is conditioned on the other. This is a
 sufficient condition, never a necessary one: when it says "commute" they do.
 """
+
 from __future__ import annotations
 
-from .dag import CircuitDAG, Node
+from .dag import CircuitDAG, Node, cond_measurements
 
 
 def touch(node: Node, w: int) -> str:
@@ -34,7 +35,7 @@ def touch(node: Node, w: int) -> str:
 
 def commutes(dag: CircuitDAG, u: int, v: int) -> bool:
     a, b = dag.nodes[u], dag.nodes[v]
-    if a.cond == v or b.cond == u:
+    if v in cond_measurements(a.cond) or u in cond_measurements(b.cond):
         return False                      # a classical dependency between them
     for w in set(a.wires) & set(b.wires):
         ta, tb = touch(a, w), touch(b, w)

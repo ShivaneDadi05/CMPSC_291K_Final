@@ -131,3 +131,31 @@ def test_sampled_mode_on_many_measurements():
     assert equivalent(ref, good, trials=2)
     _, bad = chain_of_measured_ands(12, with_fixups=False)
     assert not equivalent(ref, bad, trials=2)
+
+
+def test_gate_conditioned_on_two_measurements():
+    """Both slide columns combined. q is an output qubit controlling a Toffoli
+    pair onto ancilla t. Measure q early: the Toffolis become CNOTs if m_q.
+    Then measure t early past the second one: Z on x if m_q and m_t."""
+    q, xx, ss, tt = 0, 1, 2, 3
+    ins = [0, 1, 2]
+    ref = [INIT(tt), X(tt, q, xx), X(ss, tt), X(tt, q, xx), REL(tt), M(q, "Z")]
+    new = [M(q, "Z"), INIT(tt), X(tt, xx, cond=0), X(ss, tt), M(tt, "X"),
+           P(xx, 1, 0, cond=[[0, 4]])]
+    assert equivalent((ref, ins), (new, ins))
+    only_mt = new[:-1] + [P(xx, 1, 0, cond=4)]         # forgot the 'and m_q'
+    assert not equivalent((ref, ins), (only_mt, ins))
+
+
+def test_parity_condition_merges_two_fixups():
+    """Two measured-away ANDs on the same controls leave two CZs. They equal
+    one CZ applied when the two outcomes differ."""
+    ref, two = chain_of_measured_ands(2, with_fixups=True)
+    gates, ins = two
+    m_idx = [i for i, g in enumerate(gates) if g["kind"] == "M"]
+    merged = [g for g in gates if g["kind"] != "P"] 
+    shift = {old: new for new, old in enumerate(i for i, g in enumerate(gates) if g["kind"] != "P")}
+    merged.append(P(1, 1, 0, 0, cond=[[shift[m_idx[0]]], [shift[m_idx[1]]]]))
+    assert equivalent(ref, (merged, ins))
+    wrong = merged[:-1] + [P(1, 1, 0, 0, cond=[[shift[m_idx[0]], shift[m_idx[1]]]])]   # AND, not XOR
+    assert not equivalent(ref, (wrong, ins))

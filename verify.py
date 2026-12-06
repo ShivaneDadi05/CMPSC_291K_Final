@@ -20,7 +20,6 @@ The check is numerical: random input states, all outcome records enumerated. The
 constants are compared across inputs; that comparison is what catches a missing or wrong fixup 
 (a sign that differs between inputs).
 """
-
 from __future__ import annotations
 
 import itertools
@@ -28,7 +27,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .dag import CircuitDAG
+from .dag import CircuitDAG, cond_eval
 
 H2 = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
 
@@ -108,7 +107,9 @@ def run_branch(gates: list[dict], inputs: list[int], psi: np.ndarray,
     for i, g in enumerate(gates):
         kind, tgt, ctrls = g["kind"], g["target"], tuple(g.get("controls", ()))
         cond = g.get("cond")
-        if cond is not None and outcome[cond] == 0:
+        if isinstance(cond, int):                 # shorthand in hand-written gate lists
+            cond = ((cond,),)
+        if not cond_eval(cond, outcome):
             continue
         scale = tol * max(st.norm(), 1.0)
         if kind == "INIT":

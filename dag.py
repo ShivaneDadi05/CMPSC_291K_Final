@@ -29,6 +29,49 @@ RELEASE is a gate that releases a wire to |1>.
 KINDS = ("X", "P", "H", "INIT", "M", "RELEASE")
 
 
+# ---------- classical conditions ----------
+# A condition says when a gate is applied, as a parity of ANDs of measurement
+# outcomes: apply iff XOR over terms of (AND of the outcomes in the term) = 1.
+# Stored as a sorted tuple of sorted tuples of measurement node ids.
+#   None            always applied (unconditioned)
+#   ((5,),)         if m5 = 1
+#   ((5, 9),)       if m5 = 1 and m9 = 1          (what a slide produces)
+#   ((5,), (9,))    if m5 != m9                   (what a merge produces)
+#   ()              never applied: delete the gate
+
+def cond_normalize(terms) -> tuple | None:
+    acc: set = set()
+    for term in terms:
+        acc ^= {tuple(sorted(set(term)))}        # equal terms cancel (XOR)
+    if acc == {()}:
+        return None
+    return tuple(sorted(acc))
+
+
+def _terms(cond) -> tuple:
+    return ((),) if cond is None else cond
+
+
+def cond_and(cond, m: int) -> tuple | None:
+    """Condition for 'cond holds and measurement m gave 1'."""
+    return cond_normalize([(*term, m) for term in _terms(cond)])
+
+
+def cond_xor(a, b) -> tuple | None:
+    """Condition of two identical self-inverse gates merged into one."""
+    return cond_normalize([*_terms(a), *_terms(b)])
+
+
+def cond_measurements(cond) -> set[int]:
+    return set() if cond is None else {m for term in cond for m in term}
+
+
+def cond_eval(cond, outcome: dict[int, int]) -> bool:
+    if cond is None:
+        return True
+    return sum(all(outcome[m] for m in term) for term in cond) % 2 == 1
+
+
 @dataclass
 class Node:
     kind: str                         # one of KINDS
@@ -38,7 +81,7 @@ class Node:
     num: int = 1                      # T = (num=1,k=2), T^dag = (num=-1,k=2), S = (1,1), Z = (1,0)
     basis: str = ""                   # "X" or "Z" on M nodes
     is_and: bool = False              # doubly controlled X onto a known |0> target
-    cond: int | None = None           # id of the M node this gate is conditioned on
+    cond: tuple | None = None         # see 'classical conditions' above; None = always
     clean: bool = False               # on RELEASE: wire returns to |0>
     prev: dict[int, int | None] = field(default_factory=dict)
     next: dict[int, int | None] = field(default_factory=dict)
@@ -98,8 +141,10 @@ class CircuitDAG:
             if g["kind"] == "INIT":
                 while dag._next_wire <= g["target"]:
                     dag.new_wire()
-            if g.get("cond") is not None:
-                g["cond"] = id_map[g["cond"]]
+            c = g.get("cond")
+            if c is not None:                     # an index, or a list of lists of indices
+                terms = [[c]] if isinstance(c, int) else c
+                g["cond"] = cond_normalize([[id_map[i] for i in term] for term in terms])
             id_map[i] = dag.append(Node(**g))
         return dag
 
@@ -157,7 +202,7 @@ class CircuitDAG:
     def copy(self) -> "CircuitDAG":
         """Independent copy that keeps every node id. Node fields are immutable
         (ints, strings, tuples), so only the link dicts need fresh copies;
-        faster than doing a deepcopy because this operation gets used a lot"""
+        this is much faster than copy.deepcopy."""
         new = CircuitDAG.__new__(CircuitDAG)
         new.nodes = {nid: _replace(n, prev=dict(n.prev), next=dict(n.next))
                      for nid, n in self.nodes.items()}
@@ -193,8 +238,7 @@ class CircuitDAG:
         succ: dict[int, list[int]] = {nid: [] for nid in self.nodes}
         for nid, node in self.nodes.items():
             preds = {p for p in node.prev.values() if p is not None}
-            if node.cond is not None:
-                preds.add(node.cond)
+            preds |= cond_measurements(node.cond)
             for p in preds:
                 succ[p].append(nid)
                 indeg[nid] += 1
@@ -220,7 +264,7 @@ class CircuitDAG:
         for nid in order:
             g = self.nodes[nid].spec()
             if g["cond"] is not None:
-                g["cond"] = pos[g["cond"]]
+                g["cond"] = tuple(tuple(pos[m] for m in term) for term in g["cond"])
             gates.append(g)
         return gates
 
@@ -241,8 +285,9 @@ class CircuitDAG:
                     assert self.tail[w] == nid, f"{nid}: tail of wire {w}"
                 else:
                     assert self.nodes[n].prev[w] == nid, f"{nid}: next link on {w}"
-            if node.cond is not None:
-                assert self.nodes[node.cond].kind == "M", f"{nid}: cond is not an M"
+            assert node.cond != (), f"{nid}: never-applied gate should be deleted"
+            for m in cond_measurements(node.cond):
+                assert m in self.nodes and self.nodes[m].kind == "M", f"{nid}: cond {m} is not an M"
             if node.kind in ("INIT", "M", "RELEASE", "H"):
                 assert not node.controls, f"{nid}: {node.kind} cannot have controls"
         for w in self.head:
