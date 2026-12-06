@@ -1,0 +1,1 @@
+#state-vector sim to ensure circuit equivalence across rewrites

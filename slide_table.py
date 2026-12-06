@@ -1,0 +1,1 @@
+#defines valid lookup table for the slide operation
