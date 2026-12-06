@@ -5,6 +5,10 @@ Every gate is a Node. A node points to the previous and next node on each
 wire it touches. Every wire is one straight chain: wires are never reused,
 so an ancilla allocation gets a fresh wire id. Moves are built only from
 remove / insert / replace / copy, and validate() checks the invariants.
+
+Effectively the dag is a set of linked lists with shared nodes
+
+Main reference for the dag: https://arxiv.org/html/2204.09033v2#S2
 """
 from __future__ import annotations
 
@@ -30,7 +34,8 @@ class Node:
     kind: str                         # one of KINDS
     target: int                       # wire id
     controls: tuple[int, ...] = ()    # wire ids
-    k: int = 0                        # P_k = diag(1, exp(i*pi/2**k)): k=0 Z, 1 S, 2 T
+    k: int = 0                        # phase gate: diag(1, exp(i*pi*num/2**k))
+    num: int = 1                      # T = (num=1,k=2), T^dag = (num=-1,k=2), S = (1,1), Z = (1,0)
     basis: str = ""                   # "X" or "Z" on M nodes
     is_and: bool = False              # doubly controlled X onto a known |0> target
     cond: int | None = None           # id of the M node this gate is conditioned on
@@ -53,7 +58,7 @@ class Node:
     def spec(self) -> dict:
         """The gate without its links: what to_gates() returns."""
         return dict(kind=self.kind, target=self.target, controls=self.controls,
-                    k=self.k, basis=self.basis, is_and=self.is_and,
+                    k=self.k, num=self.num, basis=self.basis, is_and=self.is_and,
                     cond=self.cond, clean=self.clean)
 
 

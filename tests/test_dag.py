@@ -1,3 +1,7 @@
+"""
+Entirely claude-generated
+"""
+
 from ..dag import CircuitDAG, Node
 
 # x=0, y=1, s=2 are inputs; t=3 is an ancilla.
