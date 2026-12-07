@@ -1,4 +1,5 @@
 import pytest
+
 from ..circuits import H, INIT, P, RELEASE, X, adder_wires, textbook_adder, to_dag
 from ..moves import LowerToAnd
 from ..verify import equivalent
@@ -230,3 +231,51 @@ def test_random_move_sequences(seed):
         dag = insert_mx_at_clean_releases(mv.apply(dag, s))
         dag.validate()
     assert equivalent(ref, dag)
+
+
+@pytest.mark.parametrize("k", [2, 3, 4, 5])
+@pytest.mark.parametrize("seed", range(4))
+def test_share_controls_always_terminates(k, seed):
+    """Sharing in any order must run out (it used to loop forever)."""
+    rng = random.Random(seed)
+    ref = fanout(k)
+    dag = ref
+    for _ in range(4 * k):
+        sites = SC.sites(dag)
+        if not sites:
+            break
+        dag = insert_mx_at_clean_releases(SC.apply(dag, rng.choice(sites)))
+        dag.validate()
+    assert not SC.sites(dag), f"still shareable after {4 * k} steps"
+    assert equivalent(ref, dag)
+
+
+@pytest.mark.parametrize("k", [2, 3, 4, 5])
+def test_extending_groups_everything_into_one_register(k):
+    """Grouping is a choice: preferring 'extend' puts all k Toffolis on {x, y}
+    on one ancilla (one compute, one uncompute); pairing makes several."""
+    ref = fanout(k)
+    dag = ref
+    while SC.sites(dag):
+        sites = SC.sites(dag)
+        ext = [s for s in sites if SC._mode(dag, s)[0] == "extend"]
+        dag = insert_mx_at_clean_releases(SC.apply(dag, (ext or sites)[0]))
+    tofs = [nd for nd in dag.nodes.values() if nd.kind == "X" and len(nd.controls) == 2]
+    assert len(tofs) == 2
+    assert equivalent(ref, dag)
+
+
+def test_extend_case_is_equivalent():
+    ref = fanout(3)
+    dag = insert_mx_at_clean_releases(SC.apply(ref, SC.sites(ref)[0]))
+    ext = [s for s in SC.sites(dag) if SC._mode(dag, s)[0] == "extend"]
+    assert ext
+    new = SC.apply(dag, ext[0])
+    new.validate()
+    assert equivalent(ref, new)
+
+
+def test_no_share_sites_on_the_adder():
+    """Every adder Toffoli computes or uncomputes a carry, so none is free."""
+    for n in (3, 4, 5):
+        assert SC.sites(insert_mx_at_clean_releases(textbook_adder(n))) == []

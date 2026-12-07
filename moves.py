@@ -97,61 +97,107 @@ class Slide(Move):
 
 
 class ShareControls(Move):
-    """Two Toffolis with the same controls {x, y} and different targets a, b
-    become: AND-able Toffoli x,y -> fresh t; CNOT t -> a; ...; CNOT t -> b;
-    Toffoli x,y -> t; clean release of t. Standard identity (ancilla form of
-    multiply-controlled gates, Barenco et al. 1995). 14 T -> 14 T as written;
-    the saving comes from Lower to AND and Slide applied afterwards (-> 4 T),
-    so this move is uphill on its own.
+    """Toffolis with the same controls {x, y} share one AND into an ancilla t.
 
-    The site is the first Toffoli u; its partner v is the next Toffoli on the
-    same controls reachable along both control wires with their values
-    unchanged. The compute into t is a plain Toffoli; lowering it is a
-    separate move, so the moves stay independent."""
+    A Toffoli is *free* if it does not compute or uncompute an ancilla: its
+    target is an input wire, or it is neither the first nor the last gate on
+    its target wire. Two cases, both at a site u:
+
+      pair:   u and the next Toffoli v on {x, y} are both free. They become
+              Toffoli x,y -> fresh t; CNOT t -> a; ...; CNOT t -> b;
+              Toffoli x,y -> t; clean release of t.
+      extend: u is the uncompute of an ancilla t whose compute is a Toffoli
+              on {x, y}, and the next Toffoli v on {x, y} is free. v becomes
+              CNOT t -> b and the uncompute moves to just after it.
+
+    In both cases x and y must keep their values from u to v. Each application
+    removes at least one free Toffoli and no move creates one, so episodes
+    terminate. Standard identity (ancilla form of multiply-controlled gates,
+    Barenco et al. 1995). Uphill on its own: the saving comes from Lower to AND
+    and Slide afterwards. The new compute is a plain Toffoli; lowering it is a
+    separate move."""
     name = "share_controls"
 
     @staticmethod
     def _is_toffoli(n: Node) -> bool:
         return n.kind == "X" and len(n.controls) == 2 and n.cond is None
 
-    def partner(self, dag: CircuitDAG, u: int) -> int | None:
+    def _free(self, dag: CircuitDAG, nid: int) -> bool:
+        node = dag.nodes[nid]
+        t = node.target
+        if t in dag.inputs:
+            return True
+        chain = [n for n in dag.wire_nodes(t) if dag.nodes[n].kind not in ("INIT", "RELEASE", "M")]
+        return nid not in (chain[0], chain[-1])
+
+    def _share_register(self, dag: CircuitDAG, u: int) -> bool:
+        """u is the last gate on an ancilla whose first gate is a Toffoli on
+        the same controls: t holds x AND y between them."""
+        node = dag.nodes[u]
+        t = node.target
+        if t in dag.inputs:
+            return False
+        chain = [n for n in dag.wire_nodes(t) if dag.nodes[n].kind not in ("INIT", "RELEASE", "M")]
+        first = dag.nodes[chain[0]]
+        return (len(chain) >= 2 and chain[-1] == u and chain[0] != u
+                and self._is_toffoli(first) and set(first.controls) == set(node.controls)
+                and value_preserved(dag, chain[0], u, node.controls[0])
+                and value_preserved(dag, chain[0], u, node.controls[1]))
+
+    def _partner(self, dag: CircuitDAG, u: int) -> int | None:
         g = dag.nodes[u]
-        if not self._is_toffoli(g):
-            return None
         x, y = g.controls
         for nid in dag.walk(u, x):
             h = dag.nodes[nid]
-            if (self._is_toffoli(h) and set(h.controls) == {x, y}
-                    and h.target != g.target and value_preserved(dag, u, nid, y)):
+            if (self._is_toffoli(h) and set(h.controls) == {x, y} and h.target != g.target
+                    and self._free(dag, nid) and value_preserved(dag, u, nid, y)):
                 return nid
             if touch(h, x) != "Z":
                 return None
         return None
 
+    def _mode(self, dag: CircuitDAG, u: int):
+        g = dag.nodes[u]
+        if not self._is_toffoli(g):
+            return None
+        if self._free(dag, u):
+            v = self._partner(dag, u)
+            return ("pair", v) if v is not None else None
+        if self._share_register(dag, u):
+            v = self._partner(dag, u)
+            return ("extend", v) if v is not None else None
+        return None
+
     def legal(self, dag: CircuitDAG, nid: int) -> bool:
-        return self.partner(dag, nid) is not None
+        return self._mode(dag, nid) is not None
 
     def _edit(self, dag: CircuitDAG, u: int) -> None:
-        v = self.partner(dag, u)
+        mode, v = self._mode(dag, u)
         x, y = dag.nodes[u].controls
-        a, b = dag.nodes[u].target, dag.nodes[v].target
-        t = dag.new_wire()
-        init = dag.insert(Node(kind="INIT", target=t), after={t: None})
-        up = dag.nodes[u].prev
-        comp = dag.insert(Node(kind="X", target=t, controls=(x, y)),
-                          after={x: up[x], y: up[y], t: init})
-        prev_a = dag.nodes[u].prev[a]
-        dag.remove(u)
-        cn_a = dag.insert(Node(kind="X", target=a, controls=(t,)), after={a: prev_a, t: comp})
+        b = dag.nodes[v].target
+        if mode == "pair":
+            a = dag.nodes[u].target
+            t = dag.new_wire()
+            init = dag.insert(Node(kind="INIT", target=t), after={t: None})
+            up = dag.nodes[u].prev
+            comp = dag.insert(Node(kind="X", target=t, controls=(x, y)),
+                              after={x: up[x], y: up[y], t: init})
+            prev_a = dag.nodes[u].prev[a]
+            dag.remove(u)
+            last_t = dag.insert(Node(kind="X", target=a, controls=(t,)), after={a: prev_a, t: comp})
+            end_t = None
+        else:                                  # extend an existing register t
+            t = dag.nodes[u].target
+            last_t = dag.nodes[u].prev[t]
+            end_t = dag.nodes[u].next[t]       # its RELEASE or M, kept in place after the move
+            dag.remove(u)
         vp = dict(dag.nodes[v].prev)
         dag.remove(v)
-        cn_b = dag.insert(Node(kind="X", target=b, controls=(t,)), after={b: vp[b], t: cn_a})
+        cn_b = dag.insert(Node(kind="X", target=b, controls=(t,)), after={b: vp[b], t: last_t})
         unc = dag.insert(Node(kind="X", target=t, controls=(x, y)),
                          after={x: vp[x], y: vp[y], t: cn_b})
-        dag.insert(Node(kind="RELEASE", target=t, clean=True), after={t: unc})
+        if end_t is None:
+            dag.insert(Node(kind="RELEASE", target=t, clean=True), after={t: unc})
 
-
-class KickBack(Move):
-    pass
 
 MOVES: list[Move] = [LowerToAnd(), Slide(), ShareControls()]
