@@ -29,6 +29,7 @@ RELEASE is a gate that releases a wire to |1>.
 KINDS = ("X", "P", "H", "INIT", "M", "RELEASE")
 
 
+
 # ---------- classical conditions ----------
 # A condition says when a gate is applied, as a parity of ANDs of measurement
 # outcomes: apply iff XOR over terms of (AND of the outcomes in the term) = 1.
@@ -113,6 +114,7 @@ class CircuitDAG:
         self.inputs: list[int] = []             # data wires present at the start
         self._next_id = 0
         self._next_wire = 0
+        self.meta: dict = {}                    # e.g. meta["gradient"] = (b, wires LSB first)
 
     # ---------- construction ----------
 
@@ -199,6 +201,41 @@ class CircuitDAG:
         assert not missing, f"new node touches wires {missing} the old one did not"
         return self.insert(new, after={w: anchor[w] for w in new.wires})
 
+    def splice(self, gates: list[dict], frontier: dict[int, int | None]) -> list[int]:
+        """Insert a gate list as one block. frontier[w] is the node the block
+        starts after on wire w (None: start of the wire, e.g. a fresh ancilla).
+        Each gate goes right after the previous block gate on each of its
+        wires. cond fields may refer to earlier gates of the list by index
+        (an int, or a list of lists of ints), as in from_gates."""
+        fr = dict(frontier)
+        ids: list[int] = []
+        for g in gates:
+            g = dict(g)
+            c = g.get("cond")
+            if c is not None:
+                terms = [[c]] if isinstance(c, int) else c
+                g["cond"] = cond_normalize([[ids[i] for i in term] for term in terms])
+            node = Node(**g)
+            nid = self.insert(node, after={w: fr[w] for w in node.wires})
+            for w in node.wires:
+                fr[w] = nid
+            ids.append(nid)
+        return ids
+
+    def ancestors(self, nids) -> set[int]:
+        """All nodes with a path (wire or classical edge) into any of nids,
+        including nids themselves."""
+        seen, stack = set(), [n for n in nids if n is not None]
+        while stack:
+            n = stack.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            node = self.nodes[n]
+            stack.extend(p for p in node.prev.values() if p is not None)
+            stack.extend(cond_measurements(node.cond))
+        return seen
+
     def copy(self) -> "CircuitDAG":
         """Independent copy that keeps every node id. Node fields are immutable
         (ints, strings, tuples), so only the link dicts need fresh copies;
@@ -211,6 +248,7 @@ class CircuitDAG:
         new.inputs = list(self.inputs)
         new._next_id = self._next_id
         new._next_wire = self._next_wire
+        new.meta = dict(self.meta)              # values are immutable tuples
         return new
 
     # ---------- walking ----------

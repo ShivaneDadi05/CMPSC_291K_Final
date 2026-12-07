@@ -4,16 +4,9 @@ import random
 import pytest
 
 from ..baselines import greedy_policy, random_policy, run_episode
-from ..circuits import X, qft, textbook_adder, to_dag
+from ..circuits import X, fanout, qft, textbook_adder, to_dag
 from ..cost import analyse
 from ..env import STOP, CompilerEnv
-
-
-def fanout(k):
-    gates = []
-    for j in range(k):
-        gates += [X(2 + j, 0, 1), X(2 + k, 0)]
-    return to_dag(gates, n_inputs=3 + k)
 
 
 CIRCUITS = [lambda: textbook_adder(3), lambda: fanout(3),

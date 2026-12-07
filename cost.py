@@ -1,9 +1,8 @@
-"""Cost model: estimated fault-tolerant spacetime volume of a circuit DAG.
+"""
+Cost model: estimated fault-tolerant spacetime volume of a circuit DAG.
 
-Loosely based on the FLASQ cost model: Huggins, Khattar, Xu, Harrigan, Kang, Low, Fowler, Rubin,
-Babbush, arXiv:2511.08508 (2025, preprint). 
-
-Volumes are in blocks (one surface
+FLASQ cost model: Huggins, Khattar, Xu, Harrigan, Kang, Low, Fowler, Rubin,
+Babbush, arXiv:2511.08508 (2025, preprint). Volumes are in blocks (one surface
 code patch for d cycles). Per-gate volumes are FLASQ's *conservative* entries
 (Table I, Table IV):
 
@@ -209,7 +208,11 @@ def analyse(dag: CircuitDAG, t_react: float, p: Params = Params(),
         ids = [n for n in dag.wire_nodes(w) if dag.nodes[n].kind != "INIT"]
         if not ids and w not in dag.inputs:
             continue
-        start = 0 if w in dag.inputs else min(layer[n] for n in ids)
+        # an ancilla is allocated at its first gate that touches another wire:
+        # single-qubit preparation (H, phases) can be done just in time, so it
+        # does not hold the qubit from time 0 (matters for the gradient register)
+        joint = [n for n in ids if len(dag.nodes[n].wires) > 1]
+        start = 0 if w in dag.inputs else min(layer[n] for n in (joint or ids))
         ended = ids and dag.nodes[ids[-1]].kind in ("M", "RELEASE")
         end = max(layer[n] for n in ids) if ended else last
         events[start] = events.get(start, 0) + 1

@@ -1,0 +1,1212 @@
+[
+    {
+     "circuit": "adder3",
+     "family": "adder",
+     "n": 3,
+     "held_out": false,
+     "N": 12,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 595666.998801171,
+     "greedy": 0.8632536361931766,
+     "literature": {
+      "Gidney 2018": 0.8309969821801358
+     },
+     "best_known": 0.8632536361931766,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder3",
+     "family": "adder",
+     "n": 3,
+     "held_out": false,
+     "N": 24,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 227432.92833873956,
+     "greedy": 0.8905142656173659,
+     "literature": {
+      "Gidney 2018": 0.8571475718188614
+     },
+     "best_known": 0.8905142656173664,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder3",
+     "family": "adder",
+     "n": 3,
+     "held_out": false,
+     "N": 48,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 165786.67936979583,
+     "greedy": 0.9007501060349803,
+     "literature": {
+      "Gidney 2018": 0.8669630309184326
+     },
+     "best_known": 0.9007501060349804,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder3",
+     "family": "adder",
+     "n": 3,
+     "held_out": false,
+     "N": 108,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 145618.3048008692,
+     "greedy": 0.9266123239845694,
+     "literature": {
+      "Gidney 2018": 0.8926138575348137
+     },
+     "best_known": 0.9266123239845694,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder3",
+     "family": "adder",
+     "n": 3,
+     "held_out": false,
+     "N": 408,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 145618.3048008692,
+     "greedy": 0.9550440987584174,
+     "literature": {
+      "Gidney 2018": 0.9228952748054324
+     },
+     "best_known": 0.9550440987584183,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder4",
+     "family": "adder",
+     "n": 4,
+     "held_out": false,
+     "N": 15,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 1419319.3204853318,
+     "greedy": 0.8386903563839212,
+     "literature": {
+      "Gidney 2018": 0.7975775720815022
+     },
+     "best_known": 0.8386903563839212,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder4",
+     "family": "adder",
+     "n": 4,
+     "held_out": false,
+     "N": 27,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 479743.4675070128,
+     "greedy": 0.8647057244002081,
+     "literature": {
+      "Gidney 2018": 0.8222155154429017
+     },
+     "best_known": 0.8647057244002081,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder4",
+     "family": "adder",
+     "n": 4,
+     "held_out": false,
+     "N": 51,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 325301.123580243,
+     "greedy": 0.8754673307881955,
+     "literature": {
+      "Gidney 2018": 0.8324027069099343
+     },
+     "best_known": 0.8754673307881959,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder4",
+     "family": "adder",
+     "n": 4,
+     "held_out": false,
+     "N": 111,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 269899.6257039023,
+     "greedy": 0.888223023445649,
+     "literature": {
+      "Gidney 2018": 0.8448530026041292
+     },
+     "best_known": 0.8882230234456499,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder4",
+     "family": "adder",
+     "n": 4,
+     "held_out": false,
+     "N": 411,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 269899.6257039023,
+     "greedy": 0.9271070290722498,
+     "literature": {
+      "Gidney 2018": 0.8868660852241805
+     },
+     "best_known": 0.9271070290722512,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder5",
+     "family": "adder",
+     "n": 5,
+     "held_out": false,
+     "N": 18,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 2673841.474079005,
+     "greedy": 0.8237976823446296,
+     "literature": {
+      "Gidney 2018": 0.7787365165674265
+     },
+     "best_known": 0.8237976823446296,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder5",
+     "family": "adder",
+     "n": 5,
+     "held_out": false,
+     "N": 30,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 828247.2781619689,
+     "greedy": 0.8489024912922662,
+     "literature": {
+      "Gidney 2018": 0.8023659431669652
+     },
+     "best_known": 0.8489024912922667,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder5",
+     "family": "adder",
+     "n": 5,
+     "held_out": false,
+     "N": 54,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 528757.5692233411,
+     "greedy": 0.8600840633845852,
+     "literature": {
+      "Gidney 2018": 0.8128852406931252
+     },
+     "best_known": 0.8600840633845854,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder5",
+     "family": "adder",
+     "n": 5,
+     "held_out": false,
+     "N": 114,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 418789.8952856821,
+     "greedy": 0.8662989640221141,
+     "literature": {
+      "Gidney 2018": 0.8187306354680578
+     },
+     "best_known": 0.8662989640221151,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder5",
+     "family": "adder",
+     "n": 5,
+     "held_out": false,
+     "N": 414,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 417309.85426059365,
+     "greedy": 0.911339078763703,
+     "literature": {
+      "Gidney 2018": 0.8680233838135464
+     },
+     "best_known": 0.911339078763703,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder6",
+     "family": "adder",
+     "n": 6,
+     "held_out": true,
+     "N": 21,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 4410520.356487618,
+     "greedy": 0.8134218669892697,
+     "literature": {
+      "Gidney 2018": 0.7661964216873539
+     },
+     "best_known": 0.8134218669892709,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder6",
+     "family": "adder",
+     "n": 6,
+     "held_out": true,
+     "N": 33,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 1279660.73316992,
+     "greedy": 0.8377582111829192,
+     "literature": {
+      "Gidney 2018": 0.7890202820471204
+     },
+     "best_known": 0.8377582111829192,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder6",
+     "family": "adder",
+     "n": 6,
+     "held_out": true,
+     "N": 57,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 776329.4040601088,
+     "greedy": 0.8492494240500594,
+     "literature": {
+      "Gidney 2018": 0.799791888441999
+     },
+     "best_known": 0.8492494240500601,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder6",
+     "family": "adder",
+     "n": 6,
+     "held_out": true,
+     "N": 117,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 593124.484969521,
+     "greedy": 0.8559108785175482,
+     "literature": {
+      "Gidney 2018": 0.8060345532219672
+     },
+     "best_known": 0.855910878517549,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "adder6",
+     "family": "adder",
+     "n": 6,
+     "held_out": true,
+     "N": 417,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 585647.9420078809,
+     "greedy": 0.9009246768706962,
+     "literature": {
+      "Gidney 2018": 0.8563396911062771
+     },
+     "best_known": 0.9009246768706966,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout3",
+     "family": "fanout",
+     "n": 3,
+     "held_out": false,
+     "N": 10,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 270233.8460569344,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 0.9102244180570097,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout3",
+     "family": "fanout",
+     "n": 3,
+     "held_out": false,
+     "N": 22,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 115527.38790698384,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.2756277074242857,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout3",
+     "family": "fanout",
+     "n": 3,
+     "held_out": false,
+     "N": 46,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 89171.17147856171,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.3502329650099678,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout3",
+     "family": "fanout",
+     "n": 3,
+     "held_out": false,
+     "N": 106,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 79172.23536331172,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.3811459241131319,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout3",
+     "family": "fanout",
+     "n": 3,
+     "held_out": false,
+     "N": 406,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 76485.90306066199,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.3739777173464707,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout4",
+     "family": "fanout",
+     "n": 4,
+     "held_out": false,
+     "N": 11,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 448673.0174245613,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.2798046175155617,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout4",
+     "family": "fanout",
+     "n": 4,
+     "held_out": false,
+     "N": 23,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 180953.73711495675,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.6569497297433136,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout4",
+     "family": "fanout",
+     "n": 4,
+     "held_out": false,
+     "N": 47,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 135707.4655500549,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.737021148176315,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout4",
+     "family": "fanout",
+     "n": 4,
+     "held_out": false,
+     "N": 107,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 118621.50355515828,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.770867933434777,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout4",
+     "family": "fanout",
+     "n": 4,
+     "held_out": false,
+     "N": 407,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 112508.62228515121,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.7489425199101043,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout5",
+     "family": "fanout",
+     "n": 5,
+     "held_out": true,
+     "N": 12,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 697349.3890219877,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.4689326605329152,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout5",
+     "family": "fanout",
+     "n": 5,
+     "held_out": true,
+     "N": 24,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 267451.9129647763,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.8495143287700708,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout5",
+     "family": "fanout",
+     "n": 5,
+     "held_out": true,
+     "N": 48,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 195283.25939076775,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.9323258614660133,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout5",
+     "family": "fanout",
+     "n": 5,
+     "held_out": true,
+     "N": 108,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 168146.44634872954,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.9678536736640808,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "fanout5",
+     "family": "fanout",
+     "n": 5,
+     "held_out": true,
+     "N": 408,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 156823.38702463493,
+     "greedy": 0.0,
+     "literature": {},
+     "best_known": 1.9407142547211922,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft3",
+     "family": "mqft",
+     "n": 3,
+     "held_out": false,
+     "N": 7,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 561521.9953486882,
+     "greedy": 5.109227581148806,
+     "literature": {
+      "Griffiths-Niu 1996": 5.109227581148806
+     },
+     "best_known": 5.109227581148806,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft3",
+     "family": "mqft",
+     "n": 3,
+     "held_out": false,
+     "N": 19,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 328485.9640966388,
+     "greedy": 5.220665864410018,
+     "literature": {
+      "Griffiths-Niu 1996": 5.220665864410018
+     },
+     "best_known": 5.220665864410018,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft3",
+     "family": "mqft",
+     "n": 3,
+     "held_out": false,
+     "N": 43,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 285859.5260509007,
+     "greedy": 5.0816722771567875,
+     "literature": {
+      "Griffiths-Niu 1996": 5.081672277156788
+     },
+     "best_known": 5.081672277156788,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft3",
+     "family": "mqft",
+     "n": 3,
+     "held_out": false,
+     "N": 103,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 285461.9554029103,
+     "greedy": 5.080280518838325,
+     "literature": {
+      "Griffiths-Niu 1996": 5.080280518838326
+     },
+     "best_known": 5.080280518838326,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft3",
+     "family": "mqft",
+     "n": 3,
+     "held_out": false,
+     "N": 403,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 285461.9554029103,
+     "greedy": 5.080280518838325,
+     "literature": {
+      "Griffiths-Niu 1996": 5.080280518838326
+     },
+     "best_known": 5.080280518838326,
+     "best_known_from": "exhaustive"
+    },
+    {
+     "circuit": "mqft4",
+     "family": "mqft",
+     "n": 4,
+     "held_out": false,
+     "N": 8,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 2617171.428043007,
+     "greedy": 2.8935124460091757,
+     "literature": {
+      "Griffiths-Niu 1996": 2.8935124460091757
+     },
+     "best_known": 2.8935124460091757,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft4",
+     "family": "mqft",
+     "n": 4,
+     "held_out": false,
+     "N": 20,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 1400280.0541732635,
+     "greedy": 2.9488529525393954,
+     "literature": {
+      "Griffiths-Niu 1996": 2.9488529525393954
+     },
+     "best_known": 2.9488529525393954,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft4",
+     "family": "mqft",
+     "n": 4,
+     "held_out": false,
+     "N": 44,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 1179359.7997130936,
+     "greedy": 2.8834441317858452,
+     "literature": {
+      "Griffiths-Niu 1996": 2.883444131785845
+     },
+     "best_known": 2.8834441317858452,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft4",
+     "family": "mqft",
+     "n": 4,
+     "held_out": false,
+     "N": 104,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 1093525.213656384,
+     "greedy": 2.8078790017788346,
+     "literature": {
+      "Griffiths-Niu 1996": 2.8078790017788338
+     },
+     "best_known": 2.8078790017788346,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft4",
+     "family": "mqft",
+     "n": 4,
+     "held_out": false,
+     "N": 404,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 1092710.5316583852,
+     "greedy": 2.8071337188993883,
+     "literature": {
+      "Griffiths-Niu 1996": 2.8071337188993875
+     },
+     "best_known": 2.8071337188993883,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft5",
+     "family": "mqft",
+     "n": 5,
+     "held_out": false,
+     "N": 9,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 7259862.4379211245,
+     "greedy": 2.3529624638057047,
+     "literature": {
+      "Griffiths-Niu 1996": 2.352962463805705
+     },
+     "best_known": 2.352962463805705,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft5",
+     "family": "mqft",
+     "n": 5,
+     "held_out": false,
+     "N": 21,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 3596544.364726569,
+     "greedy": 2.393677961193047,
+     "literature": {
+      "Griffiths-Niu 1996": 2.393677961193047
+     },
+     "best_known": 2.393677961193047,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft5",
+     "family": "mqft",
+     "n": 5,
+     "held_out": false,
+     "N": 45,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 2936535.9437978524,
+     "greedy": 2.406462826472641,
+     "literature": {
+      "Griffiths-Niu 1996": 2.4064628264726413
+     },
+     "best_known": 2.4064628264726413,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft5",
+     "family": "mqft",
+     "n": 5,
+     "held_out": false,
+     "N": 105,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 2681038.830883632,
+     "greedy": 2.3707392127334384,
+     "literature": {
+      "Griffiths-Niu 1996": 2.370739212733439
+     },
+     "best_known": 2.370739212733439,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft5",
+     "family": "mqft",
+     "n": 5,
+     "held_out": false,
+     "N": 405,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 2606024.851192083,
+     "greedy": 2.3423608846546973,
+     "literature": {
+      "Griffiths-Niu 1996": 2.3423608846546973
+     },
+     "best_known": 2.3423608846546973,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft6",
+     "family": "mqft",
+     "n": 6,
+     "held_out": true,
+     "N": 10,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 15711864.490825586,
+     "greedy": 2.0945161378228274,
+     "literature": {
+      "Griffiths-Niu 1996": 2.094516137822825
+     },
+     "best_known": 2.0945161378228274,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft6",
+     "family": "mqft",
+     "n": 6,
+     "held_out": true,
+     "N": 22,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 7287400.448034069,
+     "greedy": 2.1291517079665176,
+     "literature": {
+      "Griffiths-Niu 1996": 2.1291517079665168
+     },
+     "best_known": 2.1291517079665176,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft6",
+     "family": "mqft",
+     "n": 6,
+     "held_out": true,
+     "N": 46,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 5779871.789475678,
+     "greedy": 2.1405397491820324,
+     "literature": {
+      "Griffiths-Niu 1996": 2.1405397491820324
+     },
+     "best_known": 2.1405397491820324,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft6",
+     "family": "mqft",
+     "n": 6,
+     "held_out": true,
+     "N": 106,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 5198327.56482746,
+     "greedy": 2.145909853124744,
+     "literature": {
+      "Griffiths-Niu 1996": 2.1459098531247442
+     },
+     "best_known": 2.1459098531247442,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "mqft6",
+     "family": "mqft",
+     "n": 6,
+     "held_out": true,
+     "N": 406,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 4956224.879688245,
+     "greedy": 2.1050074827944965,
+     "literature": {
+      "Griffiths-Niu 1996": 2.105007482794496
+     },
+     "best_known": 2.1050074827944965,
+     "best_known_from": "partial search (20000 circuits)"
+    },
+    {
+     "circuit": "qft4",
+     "family": "qft",
+     "n": 4,
+     "held_out": false,
+     "N": 8,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 2617171.428043007,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": null
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft4",
+     "family": "qft",
+     "n": 4,
+     "held_out": false,
+     "N": 20,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 1400280.0541732635,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -0.9829501315379079,
+      "kick back all layers (mid)": -0.6586537154798304
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft4",
+     "family": "qft",
+     "n": 4,
+     "held_out": false,
+     "N": 44,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 1179359.7997130936,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -0.06519302340460323,
+      "kick back all layers (mid)": -0.150700833580387
+     },
+     "best_known": 0.0754943373480274,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft4",
+     "family": "qft",
+     "n": 4,
+     "held_out": false,
+     "N": 104,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 1093525.213656384,
+     "greedy": 0.33873307703305855,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.18090074255170022,
+      "kick back all layers (mid)": 0.010291418568189888
+     },
+     "best_known": 0.33873307703305855,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft4",
+     "family": "qft",
+     "n": 4,
+     "held_out": false,
+     "N": 404,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 1092710.5316583852,
+     "greedy": 0.41799791337169623,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.2636882051057817,
+      "kick back all layers (mid)": 0.018713286364100263
+     },
+     "best_known": 0.41799791337169623,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft5",
+     "family": "qft",
+     "n": 5,
+     "held_out": false,
+     "N": 9,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 7259862.4379211245,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": null
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft5",
+     "family": "qft",
+     "n": 5,
+     "held_out": false,
+     "N": 21,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 3596544.364726569,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -1.6810994585586598,
+      "kick back all layers (mid)": -0.7587314313482834
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft5",
+     "family": "qft",
+     "n": 5,
+     "held_out": false,
+     "N": 45,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 2936535.9437978524,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -0.027689700857299174,
+      "kick back all layers (mid)": -0.014190615730925255
+     },
+     "best_known": 0.14024208647181735,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft5",
+     "family": "qft",
+     "n": 5,
+     "held_out": false,
+     "N": 105,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 2681038.830883632,
+     "greedy": 0.38729076835927145,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.3084530955046258,
+      "kick back all layers (mid)": 0.19828390184453962
+     },
+     "best_known": 0.38857614961629455,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft5",
+     "family": "qft",
+     "n": 5,
+     "held_out": false,
+     "N": 405,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 2606024.851192083,
+     "greedy": 0.4744052081116248,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.3796431335611023,
+      "kick back all layers (mid)": 0.19169924375488892
+     },
+     "best_known": 0.4744052081116248,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft6",
+     "family": "qft",
+     "n": 6,
+     "held_out": false,
+     "N": 10,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 15711864.490825586,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": null
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft6",
+     "family": "qft",
+     "n": 6,
+     "held_out": false,
+     "N": 22,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 7287400.448034069,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": -1.035173220349195
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft6",
+     "family": "qft",
+     "n": 6,
+     "held_out": false,
+     "N": 46,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 5779871.789475678,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -0.060106803493417946,
+      "kick back all layers (mid)": 0.04441428310813314
+     },
+     "best_known": 0.17567704889113983,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft6",
+     "family": "qft",
+     "n": 6,
+     "held_out": false,
+     "N": 106,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 5198327.56482746,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.37947995148286867,
+      "kick back all layers (mid)": 0.3125718301858645
+     },
+     "best_known": 0.44483912681452026,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft6",
+     "family": "qft",
+     "n": 6,
+     "held_out": false,
+     "N": 406,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 4956224.879688245,
+     "greedy": 0.5555620085455324,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.4859571768101864,
+      "kick back all layers (mid)": 0.29689611627647927
+     },
+     "best_known": 0.5555620085455324,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft8",
+     "family": "qft",
+     "n": 8,
+     "held_out": true,
+     "N": 12,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 49579028.39064058,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": null
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft8",
+     "family": "qft",
+     "n": 8,
+     "held_out": true,
+     "N": 24,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 20676558.092183895,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": null,
+      "kick back all layers (mid)": -2.8285574459033023
+     },
+     "best_known": 0.0,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft8",
+     "family": "qft",
+     "n": 8,
+     "held_out": true,
+     "N": 48,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 15561746.563919352,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": -0.42159559279357167,
+      "kick back all layers (mid)": 0.037496824534901156
+     },
+     "best_known": 0.12371954053839947,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft8",
+     "family": "qft",
+     "n": 8,
+     "held_out": true,
+     "N": 108,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 13601165.66339654,
+     "greedy": 0.0,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.3986322269904637,
+      "kick back all layers (mid)": 0.4326787055314706
+     },
+     "best_known": 0.519723385126872,
+     "best_known_from": "scan of per-layer kick back choices"
+    },
+    {
+     "circuit": "qft8",
+     "family": "qft",
+     "n": 8,
+     "held_out": true,
+     "N": 408,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 12641310.125426233,
+     "greedy": 0.623118945269038,
+     "literature": {
+      "direct synthesis": 0.0,
+      "kick back all layers (fast)": 0.6020494544598659,
+      "kick back all layers (mid)": 0.4099092709293852
+     },
+     "best_known": 0.6307828236445538,
+     "best_known_from": "scan of per-layer kick back choices"
+    }
+   ]

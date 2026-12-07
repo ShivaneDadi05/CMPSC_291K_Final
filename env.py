@@ -17,16 +17,19 @@ from dataclasses import dataclass, field
 
 from .cost import Params, evaluate
 from .dag import CircuitDAG
+from .encode import Obs, encode
 from .moves import MOVES
-from .passes import insert_mx_at_clean_releases
+from .passes import cancel_merge, insert_mx_at_clean_releases
 from .verify import equivalent
 
 STOP = (-1, -1)
 
 
-def prepare(dag: CircuitDAG) -> CircuitDAG:
-    """Automatic passes run at reset and after every move."""
-    return insert_mx_at_clean_releases(dag)
+def prepare(dag: CircuitDAG, cancel: bool = True) -> CircuitDAG:
+    """Automatic passes run at reset and after every move. cancel=False turns
+    the cancel/merge pass off (for the ablation)."""
+    dag = insert_mx_at_clean_releases(dag)
+    return cancel_merge(dag) if cancel else dag
 
 
 @dataclass
@@ -42,7 +45,8 @@ class State:
 class CompilerEnv:
     def __init__(self, circuits, params: Params = Params(),
                  spare_range=(2.0, 500.0), t_react_range=(0.2, 5.0),
-                 max_steps: int = 200, verify_at_end: bool = False, seed=None):
+                 max_steps: int = 200, verify_at_end: bool = False, seed=None,
+                 cancel_merge: bool = True):
         """circuits: a list of CircuitDAGs or zero-argument functions returning one."""
         self.circuits = list(circuits)
         self.params = params
@@ -50,6 +54,7 @@ class CompilerEnv:
         self.t_react_range = t_react_range
         self.max_steps = max_steps
         self.verify_at_end = verify_at_end
+        self.cancel_merge = cancel_merge
         self.rng = random.Random(seed)
         self.state: State | None = None
         self.original: CircuitDAG | None = None
@@ -63,7 +68,7 @@ class CompilerEnv:
         c = circuit if circuit is not None else self.rng.choice(self.circuits)
         dag = c() if callable(c) else c
         self.original = dag
-        dag = prepare(dag)
+        dag = prepare(dag, self.cancel_merge)
         if t_react is None:
             t_react = self._loguniform(*self.t_react_range)
         if N is None:
@@ -84,12 +89,31 @@ class CompilerEnv:
         acts = [(i, s) for i, mv in enumerate(MOVES) for s in mv.sites(dag)]
         return acts + [STOP]
 
+    def observe(self) -> Obs:
+        """The current state as arrays (see encode.py). Valid until the next step."""
+        s = self.state
+        self._obs = encode(s.dag, s.cost, s.N, s.t_react, self.params, s.steps, self.max_steps)
+        return self._obs
+
+    def step_index(self, action) -> tuple[Obs, float, bool]:
+        """Step with an action in array form: (row, move) from the mask of the
+        last observe(), or None for STOP. Returns (next obs, reward, done)."""
+        if action is None:
+            _, r, done = self.step(STOP)
+        else:
+            row, move = action
+            obs = self._obs
+            if not obs.mask[row, move]:
+                raise ValueError(f"illegal action: row {row}, move {obs.moves[move]}")
+            _, r, done = self.step((int(move), int(obs.node_ids[row])))
+        return self.observe(), r, done
+
     def lookahead(self, action) -> tuple[CircuitDAG, dict]:
         """Result of an action without committing to it."""
         if action == STOP:
             return self.state.dag, self.state.cost
         i, site = action
-        dag = prepare(MOVES[i].apply(self.state.dag, site))
+        dag = prepare(MOVES[i].apply(self.state.dag, site), self.cancel_merge)
         return dag, self.score(dag)
 
     def step(self, action) -> tuple[State, float, bool]:

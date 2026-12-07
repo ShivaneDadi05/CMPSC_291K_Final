@@ -23,7 +23,6 @@ from each later qubit, then swaps to reverse the order.
 
 Approximate QFT (dropping small rotations): https://arxiv.org/html/quant-ph/0201067v1 .
 """
-
 from __future__ import annotations
 
 from .dag import CircuitDAG
@@ -56,30 +55,39 @@ def adder_wires(n: int):
     return a, b, c
 
 
-def _adder(n: int, gidney: bool) -> list[dict]:
-    """b <- a + b mod 2^n, a unchanged, every carry ancilla returned clean."""
-    a, b, c = adder_wires(n)
+def adder_gates(a: list, b: list, c: list, gidney: bool) -> list[dict]:
+    """b <- a + b mod 2^m on given wires, little-endian (index 0 = least
+    significant), a unchanged, every carry ancilla returned clean.
+    c[0] must be None (no carry in); c[1..m-1] are fresh carry wires.
+    a[m-1] may be None: a zero top addend bit (what phase kick back needs);
+    the top position then only receives the last carry. All other a[i] must
+    be wires. cond fields are indices into the returned list."""
+    m = len(b)
+    assert len(a) == len(c) == m and c[0] is None
+    assert all(w is not None for w in a[:m - 1]), "only the top addend bit may be zero"
+    assert m > 1 or a[0] is not None
     g: list[dict] = []
-    # compute carries c_1 .. c_{n-1}
-    for i in range(n - 1):
+    # compute carries c_1 .. c_{m-1}
+    for i in range(m - 1):
         if i > 0:
             g += [X(a[i], c[i]), X(b[i], c[i])]        # a_i ^= c_i, b_i ^= c_i
         g.append(INIT(c[i + 1]))
         g.append(X(c[i + 1], a[i], b[i], is_and=gidney))   # (a^c)(b^c)
         if i > 0:
             g.append(X(c[i + 1], c[i]))                # c_{i+1} = MAJ(a_i, b_i, c_i)
-    # top bit: no carry out (mod 2^n)
-    if n > 1:
-        g.append(X(b[n - 1], c[n - 1]))
-    g.append(X(b[n - 1], a[n - 1]))
+    # top bit: no carry out (mod 2^m)
+    if m > 1:
+        g.append(X(b[m - 1], c[m - 1]))
+    if a[m - 1] is not None:
+        g.append(X(b[m - 1], a[m - 1]))
     # uncompute carries from the top, writing sum bits on the way down
-    for i in reversed(range(n - 1)):
+    for i in reversed(range(m - 1)):
         if i > 0:
             g.append(X(c[i + 1], c[i]))                # c_{i+1} back to (a^c)(b^c)
         if gidney:
-            m = len(g)
+            k = len(g)
             g.append(M(c[i + 1], "X"))
-            g.append(P(b[i], 1, 0, a[i], cond=m))      # CZ(a_i^c_i, b_i^c_i) if m = 1
+            g.append(P(b[i], 1, 0, a[i], cond=k))      # CZ(a_i^c_i, b_i^c_i) if outcome 1
         else:
             g.append(X(c[i + 1], a[i], b[i]))          # unitary uncompute
             g.append(RELEASE(c[i + 1]))
@@ -87,6 +95,11 @@ def _adder(n: int, gidney: bool) -> list[dict]:
             g.append(X(a[i], c[i]))                    # restore a_i
         g.append(X(b[i], a[i]))                        # b_i = a_i ^ b_i ^ c_i
     return g
+
+
+def _adder(n: int, gidney: bool) -> list[dict]:
+    a, b, c = adder_wires(n)
+    return adder_gates(a, b, c, gidney)
 
 
 def textbook_adder(n: int) -> CircuitDAG:
@@ -127,8 +140,96 @@ def qft(n: int, swaps: bool = True, max_k: int | None = None,
         inverse: bool = False, measure: bool = False) -> CircuitDAG:
     """QFT on n qubits (wire 0 is the most significant bit). With measure=True
     every qubit is measured in Z at the end: the setting where measuring
-    controls early (Semi-Classical QFT) applies."""
+    controls early (Griffiths-Niu) applies."""
     g = _qft(n, swaps, max_k, inverse)
     if measure:
         g += [M(w, "Z") for w in range(n)]
     return to_dag(g, n_inputs=n)
+
+
+# ---------- fanout (synthetic testbed for share controls) ----------
+
+def fanout(k: int) -> CircuitDAG:
+    """k Toffolis on the same controls (wires 0, 1) onto k different targets
+    (wires 2..k+1), with a CNOT from wire 0 onto a spare wire between them.
+    The shape of a multi-target controlled operation. Sharing the controls is
+    uphill on its own, so greedy never takes it."""
+    gates = []
+    for j in range(k):
+        gates += [X(2 + j, 0, 1), X(2 + k, 0)]
+    return to_dag(gates, n_inputs=3 + k)
+
+
+# ---------- phase-gradient register (kick back) ----------
+
+def gradient_prep(wires: list[int]) -> list[dict]:
+    """|Phi_b> = 2^{-b/2} sum_y exp(-2 pi i y / 2^b)|y>, wires little-endian.
+    It is a product state: bit p (weight 2^p) is H|0> then the phase
+    exp(-2 pi i 2^p / 2^b) = P(num=-1, k=b-1-p). Adding k to the register
+    multiplies it by exp(+2 pi i k / 2^b) (Nam, Su, Maslov 2020)."""
+    b = len(wires)
+    g: list[dict] = []
+    for p_, w in enumerate(wires):
+        g += [INIT(w), H(w), P(w, -1, b - 1 - p_)]
+    return g
+
+
+# ---------- controlled adders for kick back (no AND-of-addend ancillas) ----------
+# Both compute b <- b + q*a mod 2^len(b), little-endian, a and q unchanged.
+# a[len(b)-1] may be None (zero top addend bit). Only the gates that write the
+# sum need the control: carries are computed from a itself and uncomputed.
+
+def ctrl_adder_mid(q: int, a: list, b: list, c: list) -> list[dict]:
+    """Gidney's ripple (temporary-AND carries, measured uncompute), with each
+    sum bit written by a Toffoli from q. One carry ancilla per position
+    (c[0] is None, c[1..] fresh). Per addend bit: one AND and one Toffoli.
+    This is the shape of Gidney 2018's controlled adder."""
+    m = len(b)
+    assert len(a) == len(c) == m and c[0] is None and all(w is not None for w in a[:m - 1])
+    g: list[dict] = []
+    for i in range(m - 1):
+        if i > 0:
+            g += [X(a[i], c[i]), X(b[i], c[i])]
+        g += [INIT(c[i + 1]), X(c[i + 1], a[i], b[i], is_and=True)]
+        if i > 0:
+            g.append(X(c[i + 1], c[i]))
+    if m > 1:
+        g.append(X(b[m - 1], q, c[m - 1]))             # top: b ^= q c
+    if a[m - 1] is not None:
+        g.append(X(b[m - 1], q, a[m - 1]))             # top: b ^= q a
+    for i in reversed(range(m - 1)):
+        if i > 0:
+            g.append(X(c[i + 1], c[i]))
+        k = len(g)
+        g += [M(c[i + 1], "X"), P(b[i], 1, 0, a[i], cond=k)]
+        if i > 0:
+            g.append(X(b[i], c[i]))                    # b_i back to its input value
+        g.append(X(b[i], q, a[i]))                     # b_i ^= q (a_i ^ c_i)
+        if i > 0:
+            g.append(X(a[i], c[i]))                    # restore a_i
+    return g
+
+
+def ctrl_adder_lean(q: int, a: list, b: list, z: int) -> list[dict]:
+    """Cuccaro et al. 2004 ripple (carries kept in place on the addend wires,
+    one ancilla z for the carry in), with each sum bit written by a Toffoli
+    from q. Per addend bit: three Toffolis, no carry ancillas."""
+    m = len(b)
+    assert len(a) == m and all(w is not None for w in a[:m - 1])
+    top_real = a[m - 1] is not None
+    cw = [z] + [a[i] for i in range(m - 1)]            # wire holding carry c_i
+    g: list[dict] = [INIT(z)]
+    for i in range(m - 1):                             # MAJ: a_i <- c_{i+1}
+        g += [X(b[i], a[i]), X(cw[i], a[i]), X(a[i], cw[i], b[i])]
+    t = m - 1
+    if top_real:                                       # b_t ^= q (a_t ^ c_t)
+        g += [X(a[t], cw[t]), X(b[t], q, a[t]), X(a[t], cw[t])]
+    else:                                              # b_t ^= q c_t
+        g.append(X(b[t], q, cw[t]))
+    for i in reversed(range(m - 1)):
+        g.append(X(a[i], cw[i], b[i]))                 # a_i restored; cw_i = a_i ^ c_i
+        g.append(X(b[i], a[i]))                        # b_i restored
+        g.append(X(b[i], q, cw[i]))                    # b_i ^= q (a_i ^ c_i)
+        g.append(X(cw[i], a[i]))                       # c_i restored
+    g.append(RELEASE(z))
+    return g
