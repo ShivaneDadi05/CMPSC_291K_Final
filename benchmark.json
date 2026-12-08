@@ -865,7 +865,7 @@
       "kick back all layers (mid)": null
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft4",
@@ -883,7 +883,7 @@
       "kick back all layers (mid)": -0.6586537154798304
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft4",
@@ -900,8 +900,8 @@
       "kick back all layers (fast)": -0.06519302340460323,
       "kick back all layers (mid)": -0.150700833580387
      },
-     "best_known": 0.0754943373480274,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.09136107962602659,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft4",
@@ -919,7 +919,7 @@
       "kick back all layers (mid)": 0.010291418568189888
      },
      "best_known": 0.33873307703305855,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft4",
@@ -936,8 +936,8 @@
       "kick back all layers (fast)": 0.2636882051057817,
       "kick back all layers (mid)": 0.018713286364100263
      },
-     "best_known": 0.41799791337169623,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.41799791337169695,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft5",
@@ -955,7 +955,7 @@
       "kick back all layers (mid)": null
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft5",
@@ -973,7 +973,7 @@
       "kick back all layers (mid)": -0.7587314313482834
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft5",
@@ -990,8 +990,8 @@
       "kick back all layers (fast)": -0.027689700857299174,
       "kick back all layers (mid)": -0.014190615730925255
      },
-     "best_known": 0.14024208647181735,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.15656668099874982,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft5",
@@ -1008,8 +1008,8 @@
       "kick back all layers (fast)": 0.3084530955046258,
       "kick back all layers (mid)": 0.19828390184453962
      },
-     "best_known": 0.38857614961629455,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.40624621247219345,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft5",
@@ -1026,8 +1026,8 @@
       "kick back all layers (fast)": 0.3796431335611023,
       "kick back all layers (mid)": 0.19169924375488892
      },
-     "best_known": 0.4744052081116248,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.47440520811162484,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft6",
@@ -1045,7 +1045,7 @@
       "kick back all layers (mid)": null
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft6",
@@ -1063,7 +1063,7 @@
       "kick back all layers (mid)": -1.035173220349195
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft6",
@@ -1080,8 +1080,8 @@
       "kick back all layers (fast)": -0.060106803493417946,
       "kick back all layers (mid)": 0.04441428310813314
      },
-     "best_known": 0.17567704889113983,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.19368395975579095,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft6",
@@ -1098,8 +1098,8 @@
       "kick back all layers (fast)": 0.37947995148286867,
       "kick back all layers (mid)": 0.3125718301858645
      },
-     "best_known": 0.44483912681452026,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.46298551729343307,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft6",
@@ -1117,7 +1117,7 @@
       "kick back all layers (mid)": 0.29689611627647927
      },
      "best_known": 0.5555620085455324,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft8",
@@ -1135,7 +1135,7 @@
       "kick back all layers (mid)": null
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft8",
@@ -1153,7 +1153,7 @@
       "kick back all layers (mid)": -2.8285574459033023
      },
      "best_known": 0.0,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft8",
@@ -1170,8 +1170,8 @@
       "kick back all layers (fast)": -0.42159559279357167,
       "kick back all layers (mid)": 0.037496824534901156
      },
-     "best_known": 0.12371954053839947,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.143766062626974,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft8",
@@ -1188,8 +1188,8 @@
       "kick back all layers (fast)": 0.3986322269904637,
       "kick back all layers (mid)": 0.4326787055314706
      },
-     "best_known": 0.519723385126872,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.5399625637598074,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
     },
     {
      "circuit": "qft8",
@@ -1206,7 +1206,247 @@
       "kick back all layers (fast)": 0.6020494544598659,
       "kick back all layers (mid)": 0.4099092709293852
      },
-     "best_known": 0.6307828236445538,
-     "best_known_from": "scan of per-layer kick back choices"
+     "best_known": 0.649199897261655,
+     "best_known_from": "scan of per-layer kick back choices, then slides"
+    },
+    {
+     "circuit": "lookup4",
+     "family": "lookup",
+     "n": 4,
+     "held_out": true,
+     "N": 10,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 1557160.7630953528,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.5231280149280715
+     },
+     "best_known": 0.8019862036197407,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup4",
+     "family": "lookup",
+     "n": 4,
+     "held_out": true,
+     "N": 22,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 694620.0526791724,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.8802301619753676
+     },
+     "best_known": 1.1328083351224636,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup4",
+     "family": "lookup",
+     "n": 4,
+     "held_out": true,
+     "N": 46,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 543899.7234866882,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.952778049297688
+     },
+     "best_known": 1.1970785676563205,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup4",
+     "family": "lookup",
+     "n": 4,
+     "held_out": true,
+     "N": 106,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 486221.9272869474,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.9827467228265394
+     },
+     "best_known": 1.1888505248643029,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup4",
+     "family": "lookup",
+     "n": 4,
+     "held_out": true,
+     "N": 406,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 473135.7847413638,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.9565168427518973
+     },
+     "best_known": 1.1615677833138836,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup6",
+     "family": "lookup",
+     "n": 6,
+     "held_out": true,
+     "N": 12,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 3258815.744214218,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 1.8721868442249368
+     },
+     "best_known": 1.2115640470663014,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup6",
+     "family": "lookup",
+     "n": 6,
+     "held_out": true,
+     "N": 24,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 1297526.9244905298,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.2372292646863743
+     },
+     "best_known": 1.551232279962242,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup6",
+     "family": "lookup",
+     "n": 6,
+     "held_out": true,
+     "N": 48,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 960505.973688051,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.315002229133428
+     },
+     "best_known": 1.6202394811366594,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup6",
+     "family": "lookup",
+     "n": 6,
+     "held_out": true,
+     "N": 108,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 832688.6666455619,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.348025252860168
+     },
+     "best_known": 1.6151423714762432,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup6",
+     "family": "lookup",
+     "n": 6,
+     "held_out": true,
+     "N": 408,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 786884.4298847512,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.3041886993138894
+     },
+     "best_known": 1.5585639373910147,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup8",
+     "family": "lookup",
+     "n": 8,
+     "held_out": true,
+     "N": 14,
+     "spare": 4,
+     "t_react": 0.8,
+     "C_start": 5688889.891641228,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.0946793969690547
+     },
+     "best_known": 1.4848624687172463,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup8",
+     "family": "lookup",
+     "n": 8,
+     "held_out": true,
+     "N": 26,
+     "spare": 16,
+     "t_react": 0.8,
+     "C_start": 2076088.929783503,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.4644630657524527
+     },
+     "best_known": 1.8305555778040241,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup8",
+     "family": "lookup",
+     "n": 8,
+     "held_out": true,
+     "N": 50,
+     "spare": 40,
+     "t_react": 0.8,
+     "C_start": 1463192.9189205794,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.546404419471428
+     },
+     "best_known": 1.9035382389399138,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup8",
+     "family": "lookup",
+     "n": 8,
+     "held_out": true,
+     "N": 110,
+     "spare": 100,
+     "t_react": 0.8,
+     "C_start": 1232572.0880908698,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.582119345514866
+     },
+     "best_known": 1.904126048180527,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
+    },
+    {
+     "circuit": "lookup8",
+     "family": "lookup",
+     "n": 8,
+     "held_out": true,
+     "N": 410,
+     "spare": 400,
+     "t_react": 0.8,
+     "C_start": 1134443.3923897566,
+     "greedy": 0.0,
+     "literature": {
+      "Babbush 2018 (unary iteration)": 2.5257625040731235
+     },
+     "best_known": 1.821165061098599,
+     "best_known_from": "scan of per-entry share choices, then AND and slides"
     }
    ]

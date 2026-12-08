@@ -160,6 +160,55 @@ def fanout(k: int) -> CircuitDAG:
     return to_dag(gates, n_inputs=3 + k)
 
 
+# ---------- table lookup (evaluation-only testbed for share controls) ----------
+
+LOOKUP_TABLES = {                       # four words per width, every word has >= 2 set bits
+    4: (0b1011, 0b0110, 0b1101, 0b0111),
+    6: (0b101101, 0b011011, 0b110110, 0b011101),
+    8: (0b10110110, 0b01101101, 0b11011011, 0b01110110),
+}
+
+
+def _word_bits(word: int, w: int) -> list[int]:
+    """Data wires (2..w+1, wire 2 = most significant bit) set in a word."""
+    return [2 + j for j in range(w) if (word >> (w - 1 - j)) & 1]
+
+
+def lookup(w: int, table: tuple | None = None) -> CircuitDAG:
+    """|x>|d> -> |x>|d XOR table[x]> for a 2-bit address x = 2*q0 + q1 (wires
+    0, 1) and a w-bit word on wires 2..w+1, written naively: for each address,
+    X gates select it, then one Toffoli on (q0, q1) per set bit of the word.
+    Each entry is a fanout block, so Share controls applies inside an entry.
+    The shape of table lookup / LCU SELECT before unary iteration."""
+    table = table or LOOKUP_TABLES[w]
+    gates = []
+    for x, word in enumerate(table):
+        neg = [q for q in (0, 1) if not (x >> (1 - q)) & 1]
+        gates += [X(q) for q in neg]
+        gates += [X(t, 0, 1) for t in _word_bits(word, w)]
+        gates += [X(q) for q in neg]
+    return to_dag(gates, n_inputs=2 + w)
+
+
+def unary_lookup(w: int, table: tuple | None = None) -> CircuitDAG:
+    """The same lookup by unary iteration (Babbush et al. 2018, Sec. III A-C),
+    without an outer control: one AND per address pair. t = (not q0)(not q1)
+    selects x = 0; a CNOT from (not q0) turns it into (not q0) q1, selecting
+    x = 1; likewise for x = 2, 3. Two Toffolis to compute, two to uncompute
+    (written unitarily here; Lower to AND and Slide give the published form)."""
+    table = table or LOOKUP_TABLES[w]
+    gates = []
+    for half in (0, 1):
+        t = 2 + w + half
+        flip0 = [X(0)] if half == 0 else []          # control on q0 = half
+        gates += flip0 + [X(1), INIT(t), X(t, 0, 1)]  # t = [q0 = half][q1 = 0]
+        gates += [X(d, t) for d in _word_bits(table[2 * half], w)]
+        gates += [X(t, 0)]                            # t = [q0 = half][q1 = 1]
+        gates += [X(d, t) for d in _word_bits(table[2 * half + 1], w)]
+        gates += [X(1), X(t, 0, 1), RELEASE(t)] + flip0
+    return to_dag(gates, n_inputs=2 + w)
+
+
 # ---------- phase-gradient register (kick back) ----------
 
 def gradient_prep(wires: list[int]) -> list[dict]:

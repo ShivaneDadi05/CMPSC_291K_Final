@@ -1,0 +1,168 @@
+nohup: ignoring input
+device cuda:0, 32 workers, 256 episodes per iteration
+[eval] iter    0  train gap score -0.056  no-gap diff -2.310  held-out gap score -0.032  held-out no-gap diff -2.055
+iter    0  episodes    256  return -0.369  steps 4.8  entropy 1.87  2s
+iter    1  episodes    512  return -0.197  steps 6.3  entropy 1.73  3s
+iter    2  episodes    768  return 0.101  steps 5.9  entropy 1.56  4s
+iter    3  episodes   1024  return 0.277  steps 5.5  entropy 1.45  5s
+iter    4  episodes   1280  return 0.522  steps 5.5  entropy 1.31  6s
+iter    5  episodes   1536  return 0.741  steps 5.9  entropy 1.19  7s
+iter    6  episodes   1792  return 1.218  steps 6.5  entropy 1.04  8s
+iter    7  episodes   2048  return 1.461  steps 7.0  entropy 0.98  9s
+iter    8  episodes   2304  return 1.370  steps 6.5  entropy 0.99  10s
+iter    9  episodes   2560  return 1.384  steps 6.7  entropy 0.98  11s
+[eval] iter   10  train gap score 0.920  no-gap diff -0.042  held-out gap score 0.870  held-out no-gap diff +0.000
+iter   10  episodes   2816  return 1.501  steps 7.2  entropy 0.96  12s
+iter   11  episodes   3072  return 1.462  steps 6.7  entropy 0.98  13s
+iter   12  episodes   3328  return 1.523  steps 7.3  entropy 1.04  15s
+iter   13  episodes   3584  return 1.535  steps 7.3  entropy 0.96  16s
+iter   14  episodes   3840  return 1.451  steps 6.8  entropy 0.94  17s
+iter   15  episodes   4096  return 1.422  steps 7.6  entropy 0.98  18s
+iter   16  episodes   4352  return 1.440  steps 6.8  entropy 0.87  19s
+iter   17  episodes   4608  return 1.483  steps 6.8  entropy 0.94  19s
+iter   18  episodes   4864  return 1.375  steps 6.8  entropy 0.89  20s
+iter   19  episodes   5120  return 1.321  steps 7.3  entropy 0.90  21s
+[eval] iter   20  train gap score 0.971  no-gap diff -0.012  held-out gap score 0.967  held-out no-gap diff +0.000
+iter   20  episodes   5376  return 1.340  steps 7.4  entropy 0.94  23s
+iter   21  episodes   5632  return 1.341  steps 6.9  entropy 0.92  25s
+iter   22  episodes   5888  return 1.302  steps 6.4  entropy 0.87  26s
+iter   23  episodes   6144  return 1.382  steps 7.9  entropy 0.94  27s
+iter   24  episodes   6400  return 1.565  steps 7.5  entropy 0.93  28s
+iter   25  episodes   6656  return 1.494  steps 7.1  entropy 0.83  29s
+iter   26  episodes   6912  return 1.456  steps 7.4  entropy 0.85  30s
+iter   27  episodes   7168  return 1.405  steps 6.6  entropy 0.78  31s
+iter   28  episodes   7424  return 1.539  steps 6.3  entropy 0.68  31s
+iter   29  episodes   7680  return 1.389  steps 7.1  entropy 0.81  33s
+[eval] iter   30  train gap score 0.984  no-gap diff -0.001  held-out gap score 0.970  held-out no-gap diff +0.000
+iter   30  episodes   7936  return 1.443  steps 6.4  entropy 0.74  34s
+iter   31  episodes   8192  return 1.545  steps 6.7  entropy 0.74  35s
+iter   32  episodes   8448  return 1.286  steps 6.3  entropy 0.80  36s
+iter   33  episodes   8704  return 1.448  steps 6.5  entropy 0.71  37s
+iter   34  episodes   8960  return 1.595  steps 6.4  entropy 0.67  38s
+iter   35  episodes   9216  return 1.445  steps 6.5  entropy 0.71  39s
+iter   36  episodes   9472  return 1.496  steps 6.9  entropy 0.72  40s
+iter   37  episodes   9728  return 1.506  steps 6.7  entropy 0.73  41s
+iter   38  episodes   9984  return 1.301  steps 6.3  entropy 0.74  41s
+iter   39  episodes  10240  return 1.533  steps 7.1  entropy 0.74  42s
+[eval] iter   40  train gap score 0.982  no-gap diff -0.001  held-out gap score 0.938  held-out no-gap diff +0.000
+iter   40  episodes  10496  return 1.504  steps 6.7  entropy 0.70  44s
+iter   41  episodes  10752  return 1.479  steps 6.6  entropy 0.70  45s
+iter   42  episodes  11008  return 1.458  steps 7.0  entropy 0.71  45s
+iter   43  episodes  11264  return 1.494  steps 6.7  entropy 0.68  46s
+iter   44  episodes  11520  return 1.518  steps 7.1  entropy 0.69  47s
+iter   45  episodes  11776  return 1.359  steps 6.8  entropy 0.73  48s
+iter   46  episodes  12032  return 1.276  steps 6.9  entropy 0.74  49s
+iter   47  episodes  12288  return 1.447  steps 6.8  entropy 0.71  51s
+iter   48  episodes  12544  return 1.372  steps 6.9  entropy 0.72  52s
+iter   49  episodes  12800  return 1.426  steps 6.7  entropy 0.68  53s
+[eval] iter   50  train gap score 0.987  no-gap diff -0.004  held-out gap score 0.943  held-out no-gap diff +0.000
+iter   50  episodes  13056  return 1.525  steps 7.1  entropy 0.73  54s
+iter   51  episodes  13312  return 1.325  steps 6.9  entropy 0.70  55s
+iter   52  episodes  13568  return 1.411  steps 6.3  entropy 0.59  56s
+iter   53  episodes  13824  return 1.406  steps 6.4  entropy 0.58  57s
+iter   54  episodes  14080  return 1.502  steps 6.9  entropy 0.64  58s
+iter   55  episodes  14336  return 1.470  steps 6.9  entropy 0.62  59s
+iter   56  episodes  14592  return 1.452  steps 6.7  entropy 0.61  60s
+iter   57  episodes  14848  return 1.475  steps 6.6  entropy 0.61  61s
+iter   58  episodes  15104  return 1.332  steps 7.6  entropy 0.73  62s
+iter   59  episodes  15360  return 1.501  steps 6.4  entropy 0.58  63s
+[eval] iter   60  train gap score 0.975  no-gap diff -0.009  held-out gap score 0.984  held-out no-gap diff +0.000
+iter   60  episodes  15616  return 1.422  steps 6.7  entropy 0.66  65s
+iter   61  episodes  15872  return 1.305  steps 7.1  entropy 0.70  66s
+iter   62  episodes  16128  return 1.385  steps 7.4  entropy 0.74  67s
+iter   63  episodes  16384  return 1.318  steps 7.2  entropy 0.76  68s
+iter   64  episodes  16640  return 1.315  steps 7.2  entropy 0.68  69s
+iter   65  episodes  16896  return 1.511  steps 6.9  entropy 0.70  70s
+iter   66  episodes  17152  return 1.559  steps 6.9  entropy 0.67  71s
+iter   67  episodes  17408  return 1.511  steps 7.3  entropy 0.71  72s
+iter   68  episodes  17664  return 1.554  steps 7.0  entropy 0.67  73s
+iter   69  episodes  17920  return 1.418  steps 7.1  entropy 0.73  74s
+[eval] iter   70  train gap score 0.989  no-gap diff -0.004  held-out gap score 0.971  held-out no-gap diff +0.000
+iter   70  episodes  18176  return 1.375  steps 7.2  entropy 0.73  76s
+iter   71  episodes  18432  return 1.371  steps 7.0  entropy 0.78  77s
+iter   72  episodes  18688  return 1.438  steps 6.6  entropy 0.71  78s
+iter   73  episodes  18944  return 1.482  steps 6.8  entropy 0.72  79s
+iter   74  episodes  19200  return 1.533  steps 6.8  entropy 0.73  80s
+iter   75  episodes  19456  return 1.476  steps 7.1  entropy 0.75  81s
+iter   76  episodes  19712  return 1.566  steps 7.1  entropy 0.78  82s
+iter   77  episodes  19968  return 1.613  steps 7.6  entropy 0.80  83s
+iter   78  episodes  20224  return 1.354  steps 7.4  entropy 0.81  84s
+iter   79  episodes  20480  return 1.461  steps 6.9  entropy 0.79  85s
+[eval] iter   80  train gap score 0.987  no-gap diff +0.000  held-out gap score 0.982  held-out no-gap diff +0.000
+iter   80  episodes  20736  return 1.571  steps 7.1  entropy 0.80  87s
+iter   81  episodes  20992  return 1.506  steps 7.3  entropy 0.80  88s
+iter   82  episodes  21248  return 1.493  steps 6.9  entropy 0.77  89s
+iter   83  episodes  21504  return 1.601  steps 7.2  entropy 0.80  90s
+iter   84  episodes  21760  return 1.504  steps 7.8  entropy 0.82  92s
+iter   85  episodes  22016  return 1.443  steps 6.8  entropy 0.73  93s
+iter   86  episodes  22272  return 1.438  steps 6.7  entropy 0.69  94s
+iter   87  episodes  22528  return 1.492  steps 7.6  entropy 0.75  95s
+iter   88  episodes  22784  return 1.437  steps 7.0  entropy 0.69  96s
+iter   89  episodes  23040  return 1.471  steps 6.9  entropy 0.65  97s
+[eval] iter   90  train gap score 0.987  no-gap diff +0.000  held-out gap score 0.944  held-out no-gap diff +0.000
+iter   90  episodes  23296  return 1.468  steps 7.8  entropy 0.71  99s
+iter   91  episodes  23552  return 1.356  steps 7.1  entropy 0.70  100s
+iter   92  episodes  23808  return 1.376  steps 7.4  entropy 0.65  102s
+iter   93  episodes  24064  return 1.295  steps 7.2  entropy 0.64  103s
+iter   94  episodes  24320  return 1.415  steps 7.3  entropy 0.67  104s
+iter   95  episodes  24576  return 1.404  steps 6.8  entropy 0.67  105s
+iter   96  episodes  24832  return 1.636  steps 7.6  entropy 0.69  106s
+iter   97  episodes  25088  return 1.447  steps 7.1  entropy 0.66  108s
+iter   98  episodes  25344  return 1.540  steps 7.2  entropy 0.63  109s
+iter   99  episodes  25600  return 1.510  steps 7.5  entropy 0.62  110s
+[eval] iter  100  train gap score 0.700  no-gap diff +0.000  held-out gap score 0.573  held-out no-gap diff +0.000
+iter  100  episodes  25856  return 1.438  steps 7.1  entropy 0.64  112s
+iter  101  episodes  26112  return 1.493  steps 7.2  entropy 0.63  113s
+iter  102  episodes  26368  return 1.482  steps 7.1  entropy 0.63  114s
+iter  103  episodes  26624  return 1.427  steps 7.7  entropy 0.73  115s
+iter  104  episodes  26880  return 1.460  steps 7.4  entropy 0.71  116s
+iter  105  episodes  27136  return 1.429  steps 7.2  entropy 0.67  117s
+iter  106  episodes  27392  return 1.540  steps 6.9  entropy 0.66  118s
+iter  107  episodes  27648  return 1.437  steps 7.6  entropy 0.69  120s
+iter  108  episodes  27904  return 1.410  steps 7.8  entropy 0.69  121s
+iter  109  episodes  28160  return 1.573  steps 6.9  entropy 0.63  122s
+[eval] iter  110  train gap score 0.987  no-gap diff +0.000  held-out gap score 0.944  held-out no-gap diff +0.000
+iter  110  episodes  28416  return 1.444  steps 7.7  entropy 0.67  124s
+iter  111  episodes  28672  return 1.371  steps 7.6  entropy 0.67  125s
+iter  112  episodes  28928  return 1.556  steps 7.5  entropy 0.65  126s
+iter  113  episodes  29184  return 1.428  steps 7.0  entropy 0.63  128s
+iter  114  episodes  29440  return 1.459  steps 7.3  entropy 0.61  129s
+iter  115  episodes  29696  return 1.599  steps 6.9  entropy 0.59  130s
+iter  116  episodes  29952  return 1.413  steps 6.8  entropy 0.61  131s
+iter  117  episodes  30208  return 1.546  steps 7.6  entropy 0.63  132s
+iter  118  episodes  30464  return 1.569  steps 7.5  entropy 0.65  133s
+iter  119  episodes  30720  return 1.530  steps 7.5  entropy 0.66  135s
+[eval] iter  120  train gap score 0.987  no-gap diff +0.000  held-out gap score 0.982  held-out no-gap diff +0.000
+iter  120  episodes  30976  return 1.628  steps 7.6  entropy 0.65  137s
+iter  121  episodes  31232  return 1.627  steps 7.0  entropy 0.61  138s
+iter  122  episodes  31488  return 1.523  steps 7.2  entropy 0.60  139s
+iter  123  episodes  31744  return 1.409  steps 7.6  entropy 0.65  140s
+iter  124  episodes  32000  return 1.402  steps 7.2  entropy 0.70  141s
+iter  125  episodes  32256  return 1.566  steps 7.3  entropy 0.68  142s
+iter  126  episodes  32512  return 1.344  steps 7.5  entropy 0.71  144s
+iter  127  episodes  32768  return 1.535  steps 7.5  entropy 0.74  145s
+iter  128  episodes  33024  return 1.412  steps 7.9  entropy 0.75  146s
+iter  129  episodes  33280  return 1.588  steps 7.7  entropy 0.76  147s
+[eval] iter  130  train gap score 0.976  no-gap diff +0.000  held-out gap score 0.982  held-out no-gap diff +0.000
+iter  130  episodes  33536  return 1.423  steps 6.9  entropy 0.71  150s
+iter  131  episodes  33792  return 1.450  steps 7.3  entropy 0.73  151s
+iter  132  episodes  34048  return 1.516  steps 7.6  entropy 0.70  152s
+iter  133  episodes  34304  return 1.599  steps 7.7  entropy 0.74  153s
+iter  134  episodes  34560  return 1.345  steps 7.2  entropy 0.72  154s
+iter  135  episodes  34816  return 1.508  steps 7.5  entropy 0.68  155s
+iter  136  episodes  35072  return 1.530  steps 7.5  entropy 0.65  157s
+iter  137  episodes  35328  return 1.375  steps 6.5  entropy 0.64  158s
+iter  138  episodes  35584  return 1.509  steps 7.1  entropy 0.66  159s
+iter  139  episodes  35840  return 1.632  steps 7.0  entropy 0.67  160s
+[eval] iter  140  train gap score 0.987  no-gap diff +0.000  held-out gap score 0.944  held-out no-gap diff +0.000
+iter  140  episodes  36096  return 1.527  steps 7.7  entropy 0.70  162s
+iter  141  episodes  36352  return 1.495  steps 7.1  entropy 0.66  163s
+iter  142  episodes  36608  return 1.360  steps 7.6  entropy 0.70  164s
+iter  143  episodes  36864  return 1.553  steps 7.2  entropy 0.65  165s
+iter  144  episodes  37120  return 1.348  steps 8.2  entropy 0.70  167s
+iter  145  episodes  37376  return 1.342  steps 6.9  entropy 0.67  168s
+iter  146  episodes  37632  return 1.421  steps 6.9  entropy 0.63  169s
+iter  147  episodes  37888  return 1.552  steps 6.8  entropy 0.63  170s
+iter  148  episodes  38144  return 1.542  steps 7.7  entropy 0.72  171s
+iter  149  episodes  38400  return 1.424  steps 7.7  entropy 0.68  173s
+[eval] iter  150  train gap score 0.982  no-gap diff +0.000  held-out gap score 0.982  held-out no-gap diff +0.000
