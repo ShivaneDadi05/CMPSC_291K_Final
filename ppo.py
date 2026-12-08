@@ -18,7 +18,7 @@ import torch
 
 from .benchmark import make
 from .env import CompilerEnv
-from .policy import Policy, act, collate, log_probs_and_entropy, to_env_action
+from .policy import act, collate, log_probs_and_entropy, make_policy, to_env_action
 
 
 @dataclass
@@ -31,6 +31,7 @@ class Config:
     width: int = 64
     layers: int = 3
     use_context: bool = True
+    architecture: str = "pair"
     # PPO
     gamma: float = 1.0             # the return telescopes to log(C_0 / C_T); no discount
     lam: float = 0.95              # GAE
@@ -57,7 +58,7 @@ _W: dict = {}
 def _init_worker(cfg: dict):
     torch.set_num_threads(1)
     _W["cfg"] = cfg
-    _W["policy"] = Policy(cfg["width"], cfg["layers"], cfg["use_context"])
+    _W["policy"] = make_policy(cfg["architecture"], cfg["width"], cfg["layers"], cfg["use_context"])
 
 
 def _load(state):

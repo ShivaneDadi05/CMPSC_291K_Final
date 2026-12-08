@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 from ..benchmark import CIRCUITS, score
-from ..policy import Policy
+from ..policy import make_policy
 from ..ppo import Config, collect, evaluate, make_pool, update
 
 BENCH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "benchmark.json")
@@ -76,9 +76,9 @@ def main():
     torch.manual_seed(cfg.seed)
     np.random.seed(cfg.seed)
     tasks = json.load(open(BENCH))
-    policy = Policy(cfg.width, cfg.layers, cfg.use_context).to(a.device)
+    pool = make_pool(cfg)                      # fork CPU workers before creating a CUDA context
+    policy = make_policy(cfg.architecture, cfg.width, cfg.layers, cfg.use_context).to(a.device)
     opt = torch.optim.Adam(policy.parameters(), lr=cfg.lr)
-    pool = make_pool(cfg)                      # fork the workers before any CUDA work
     log = open(os.path.join(a.out, "log.jsonl"), "a")
     best, episodes, t0 = -1e9, 0, time.time()
     print(f"device {a.device}, {cfg.workers} workers, {cfg.workers * cfg.episodes_per_worker} episodes per iteration")

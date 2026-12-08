@@ -20,7 +20,7 @@ import torch
 
 from ..benchmark import make, score
 from ..env import CompilerEnv
-from ..policy import Policy, act, to_env_action
+from ..policy import act, make_policy, to_env_action
 from ..ppo import Config, evaluate, make_pool
 from ..verify import equivalent
 from .train import BENCH, gap_closed
@@ -58,7 +58,7 @@ def main():
         d = torch.load(ck, map_location="cpu")
         cfg = Config(**{**d["config"], "workers": a.workers})
         cfg.circuits = tuple(cfg.circuits)
-        policy = Policy(cfg.width, cfg.layers, cfg.use_context)
+        policy = make_policy(cfg.architecture, cfg.width, cfg.layers, cfg.use_context)
         policy.load_state_dict(d["model"])
         pool = make_pool(cfg)
         res = evaluate(pool, policy, tasks, cfg.max_steps)

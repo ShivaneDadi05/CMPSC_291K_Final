@@ -43,13 +43,15 @@ class Batch:
     graph: torch.Tensor         # [n_total] graph index of each node
     offset: torch.Tensor        # [B] first node row of each graph
     n_nodes: torch.Tensor       # [B]
+    partner: torch.Tensor       # [n_total, M] related gate row for each move
+    relation: torch.Tensor      # [n_total, M, 3] pair relation features
 
     def to(self, device):
         return Batch(*[getattr(self, k).to(device) for k in self.__dataclass_fields__])
 
 
 def collate(obs_list) -> Batch:
-    feat, src, dst, typ, ctx, mask, graph, offset, n_nodes = [], [], [], [], [], [], [], [], []
+    feat, src, dst, typ, ctx, mask, graph, offset, n_nodes, partner, relation = [], [], [], [], [], [], [], [], [], [], []
     off = 0
     for b, o in enumerate(obs_list):
         n = len(o.node_kind)
@@ -65,12 +67,25 @@ def collate(obs_list) -> Batch:
         graph.append(np.full(n, b))
         offset.append(off)
         n_nodes.append(n)
+        partner.append(o.partner + off)
+        relation.append(o.relation)
         off += n
     cat = lambda xs, dt: torch.as_tensor(np.concatenate(xs).astype(dt))
     return Batch(cat(feat, np.float32), cat(src, np.int64), cat(dst, np.int64), cat(typ, np.int64),
                  torch.as_tensor(np.stack(ctx).astype(np.float32)), cat(mask, bool),
                  cat(graph, np.int64), torch.as_tensor(offset, dtype=torch.long),
-                 torch.as_tensor(n_nodes, dtype=torch.long))
+                 torch.as_tensor(n_nodes, dtype=torch.long), cat(partner, np.int64),
+                 cat(relation, np.float32))
+
+
+def make_policy(architecture: str, width: int = 64, layers: int = 3,
+                use_context: bool = True) -> nn.Module:
+    if architecture == "gnn":
+        return Policy(width, layers, use_context)
+    if architecture == "pair":
+        from .pair_policy import PairPolicy
+        return PairPolicy(width, layers, use_context)
+    raise ValueError(f"unknown policy architecture: {architecture}")
 
 
 class Layer(nn.Module):

@@ -19,6 +19,8 @@ edge_type  int[e]        0..3 = 2*(source is the target on that wire)
 cond_edges int[c, 2]     (measurement row, conditioned gate row)
 context    float[G]      see CONTEXT_FEATURES
 mask       bool[n, M]    mask[row, move] = that move is legal at that node
+partner    int[n, M]     row of a gate related to each action (self if none)
+relation   float[n, M, 3] partner present, row distance / n, share-extend flag
 moves      tuple[str]    move names, in mask column order
 
 Action: (row, move) with mask[row, move] true, or None for STOP (always legal).
@@ -76,6 +78,8 @@ class Obs:
     context: np.ndarray
     mask: np.ndarray
     moves: tuple
+    partner: np.ndarray
+    relation: np.ndarray
 
     @property
     def n_nodes(self) -> int:
@@ -119,9 +123,25 @@ def encode(dag: CircuitDAG, cost: dict, N: float, t_react: float, params,
             cedges.append((row[m], i))
 
     mask = np.zeros((n, len(MOVES)), dtype=bool)
+    partner = np.broadcast_to(np.arange(n, dtype=np.int64)[:, None], (n, len(MOVES))).copy()
+    relation = np.zeros((n, len(MOVES), 3), dtype=np.float32)
     for j, mv in enumerate(MOVES):
         for s in mv.sites(dag):
-            mask[row[s], j] = True
+            i = row[s]
+            mask[i, j] = True
+            related, extend = None, False
+            if mv.name == "slide":
+                nd = dag.nodes[s]
+                related = nd.prev[nd.target]
+            elif mv.name == "share_controls":
+                mode, related = mv._mode(dag, s)
+                extend = mode == "extend"
+            elif mv.name.startswith("kick_back"):
+                nd = dag.nodes[s]
+                related = nd.next[nd.target]
+            if related is not None:
+                partner[i, j] = row[related]
+                relation[i, j] = (1.0, abs(row[related] - i) / max(n, 1), float(extend))
 
     spare = max(N - cost["Q"], params.min_spare)
     context = np.array([
@@ -134,4 +154,4 @@ def encode(dag: CircuitDAG, cost: dict, N: float, t_react: float, params,
     as2 = lambda x: np.array(x, dtype=np.int64).reshape(-1, 2)
     return Obs(np.array(order, dtype=np.int64), kind, feat, as2(edges),
                np.array(etype, dtype=np.int64), as2(cedges), context, mask,
-               tuple(mv.name for mv in MOVES))
+               tuple(mv.name for mv in MOVES), partner, relation)
